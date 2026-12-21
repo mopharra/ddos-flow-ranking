@@ -1,0 +1,8 @@
+InSDN_DatasetCSV/Normal_data.csv 68424 68424 0 75c5ea5e3526c9500e3d73cbdb11b99ff3fbfb8dac8dff8c39e9dd35d60556b3
+InSDN_DatasetCSV/OVS.csv 138722 48413 0 8b218c16769dea961028d511928e7da139302afe341cea29dd65e526d580e092
+InSDN_DatasetCSV/metasploitable-2.csv 136743 73529 0 5cc80c7b5707bf92d3ea501a9af8b488cc4680f0a5b29b5b608e92bbe6e297a7
+[ 68424 121942] 57061 1 0.657060609562632
+ 221286 predicted attacks by true class [3460    0]
+ 1048575 predicted attacks by true class [7386    1]
+_tree 221286 predicted attacks by true class [2627    0]
+_tree 1048575 predicted attacks by true class [33918     1]

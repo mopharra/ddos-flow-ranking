@@ -1,0 +1,8 @@
+attack, normal, distinct attack inputs, shared inputs, zero attack, zero normal
+121942 68424 26 1 121422 2381
+zero attack percent 99.57356776172279
+zero normal percent 3.47977317900152
+X KNeighborsClassifier 0 0
+X DecisionTreeClassifier 0 0
+Z KNeighborsClassifier 1 0
+Z DecisionTreeClassifier 1 0

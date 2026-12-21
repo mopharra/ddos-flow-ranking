@@ -1,0 +1,35 @@
+Online Resource 1
+Prediction counts and reproducible analysis of repeated flow patterns
+
+Extract all files together. Run the commands from this directory.
+python -m pip install -r requirements.txt
+python analysis.py
+python influence.py
+
+The first script writes curve.csv and resampling.csv in the current directory. It uses a single random stream seeded at 42 across A and B. The second prints ranges over all single-pattern deletions. Compare with the expected_* files. The scripts operate on saved predictions. They need neither raw traffic nor network access after installation.
+
+A.csv and B.csv use a frequency table of signatures. p17 and p18 are binary predictions (1 denotes attack). BENIGN and subsequent label columns count flows for one distinct input pattern. copies counts distinct patterns with that same count vector and prediction pair. Multiply the counts by copies for flow totals. Never treat one CSV row as a single flow. The pattern counts are 102785 and 231044, respectively.
+
+Capture A uses CICDDoS2019 03-11/Portmap.csv and 03-11/UDPLag.csv. Capture B uses 01-12/UDPLag.csv and 01-12/Syn.csv. The two rows of training data in Table 1 refer to separate fitted classifiers. The script does not fit models or perform the source feature search. Summary tables for additional analyses appear in family_checks.csv, sensitivity_A.csv and file_checks_B.csv. These include counts by attack family and neighborhood size for capture A and checks by file for B.
+
+For curve.csv, recall, false-positive rates and balanced accuracies are percentages. delta is the 2018 model minus the 2017 model in percentage points. alpha=0 uses unit weights and alpha=1 restores original label totals after inverse-frequency weighting. For resampling.csv, low and high are empirical 2.5 and 97.5 percentiles. joint_fraction is the share of paired draws with positive flow and negative adjusted gaps. This sensitivity analysis is conditional on the two fitted models.
+
+Additional exploratory analyses (Tables 4 and 5)
+python stress.py
+python diagnostics.py
+
+stress.py reports 2018 minus 2017 gaps in percentage points. Suffix original uses pre-deletion family shares. Suffix remaining uses post-deletion shares. Table 4 uses the latter. Removal of mixed labels excludes any vector with both benign and attack traffic. The cutoff includes all frequency ties.
+diagnostics.py uses A_tree.csv and B_tree.csv with the same schema as the primary prediction files. The recall and false-alarm contributions sum to the gap. These scripts work directly after extraction. The expected outputs are in the expected_* files.
+Optional model fitting scripts (refit.py and tree_fit.py) depend on separately prepared arrays, which are excluded. Run from the root with inputs/ populated. CICIDS_Data.npz contains features by observations X and Z for 2017 and 2018 and label vectors y and label. Six rows in order: Packet Length Mean, Average Packet Size, Bwd Packet Length Min, Fwd Packets/s, Min Packet Length, Down/Up Ratio. CIC2019_Test.npz uses matrix with these six rows, ids (integer label indices), and labels. Day18.npz uses V with row five omitted, g (integer indices), and labels. BENIGN is index zero. Both optional scripts were checked with scikit-learn 1.8.0. The primary scores use the original grouped predictions.
+
+External benchmark C (Table 6)
+Run python analyse_C.py in the extracted root directory. C.csv and C_tree.csv are the paired prediction signatures for the nearest-neighbor and tree comparisons. Normal is the benign class. The two columns p17 and p18 denote the predictions and copies is the number of patterns with the same signature. The script reproduces scores_C.csv and intervals_C.csv. Rates are percentages. The two F columns measure false-positive rates. Intervals are resampling percentiles in percentage points. With a single attack category the adjusted rates are obtained by normalizing within each class. The local plan is protocol_C.txt.
+
+Source: Elsayed et al., InSDN. https://doi.org/10.1109/ACCESS.2020.3022633
+Mirror: https://www.kaggle.com/datasets/badcodebuilder/insdn-dataset
+The optional fit_C.py and audit_C.py require the downloaded archive as insdn.zip and the previously described prepared CIC training arrays inputs/CICIDS_Data.npz. Run from the extracted root. Neither input is bundled. The first three lines of expected_fit.log give the file path, total rows, selected rows, nonfinite selected rows and SHA256 digest of each decompressed CSV. The audit reads the CSVs independently, checks the shared zero input and scores the distinct attack vectors. Run optional scripts in a working copy as fit_C.py replaces C.csv and C_tree.csv.
+
+Label contributions and figures
+Run python contributions.py for the within-label breakdown. Summing the terms gives the gap in percentage points, with the attack and benign terms carrying opposite signs. The change is the adjusted term minus its flow-weighted counterpart. All three targets are in label_contributions.csv. Fig. 2 plots A and B.
+Run python figures.py for Fig. 1 and Fig. 2 after analysis.py, analyse_C.py and contributions.py. The figure script can also read the expected_* files directly.
+To run the full numerical analysis and check the output, execute python reproduce.py. This uses saved predictions and checks all seven numerical tables, including the two resampling runs. No source arrays are required for these checks. The optional refit scripts are separate.
