@@ -42,3 +42,11 @@ The analysis uses the six grouped prediction tables included here. It regenerate
 - [InSDN](https://doi.org/10.1109/ACCESS.2020.3022633) provided the external test via the [InSDN mirror](https://www.kaggle.com/datasets/badcodebuilder/insdn-dataset).
 
 The repository contains grouped predictions and counts. Raw captures, training arrays and correspondence are excluded. Source datasets remain subject to their respective terms.
+
+
+## Dataset references
+
+- CICIDS2017 — Sharafaldin I, Habibi Lashkari A, Ghorbani AA. [Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization](https://doi.org/10.5220/0006639801080116). ICISSP, 2018.
+- CSE-CIC-IDS2018 — Communications Security Establishment and Canadian Institute for Cybersecurity. [CSE-CIC-IDS2018 on AWS](https://registry.opendata.aws/cse-cic-ids2018/), 2018.
+- CICDDoS2019 — Sharafaldin I, Habibi Lashkari A, Hakak S, Ghorbani AA. [Developing Realistic Distributed Denial of Service (DDoS) Attack Dataset and Taxonomy](https://doi.org/10.1109/CCST.2019.8888419). IEEE ICCST, 2019.
+- InSDN — Elsayed MS, Le-Khac NA, Jurcut AD. [InSDN: A Novel SDN Intrusion Dataset](https://doi.org/10.1109/ACCESS.2020.3022633). IEEE Access, 2020.
