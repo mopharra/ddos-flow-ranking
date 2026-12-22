@@ -1,6 +1,6 @@
 # When repeated flows change the ranking of DDoS detectors across network benchmarks
 
-Research code for the manuscript by **Mohammad Nemati Mofarrah** and **Sara Kamali**.
+Research code for the manuscript by **Mohammad Nemati Mofarrah** and **[Sara Kamali](https://github.com/kamalisa191)**.
 
 How much does a detector's rank depend on seeing the same five-feature input many times? We compare fixed predictions from classifiers trained independently on CICIDS2017 and CSE-CIC-IDS2018. We vary the weight of each observed flow and renormalize within each recorded label to keep the original attack mix.
 
